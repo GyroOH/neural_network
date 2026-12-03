@@ -1,13 +1,14 @@
 #pragma once
-#include <cstddef>
 #include <stddef.h>
 
 typedef double nn_double;
 
+typedef nn_double (*apply_function)(nn_double);
+
 typedef struct {
     size_t rows;
     size_t columns;
-    double *data;
+    nn_double *data;
 } Matrix;
 
 Matrix *mat_create(size_t rows, size_t columns);
@@ -21,5 +22,11 @@ nn_double mat_get(const Matrix *matrix, size_t row, size_t column);
 void mat_set(Matrix *matrix, size_t row, size_t column, nn_double value);
 void mat_print(const Matrix *matrix);
 
-void mat_add(const Matrix *matrix, Matrix *out);
-void mat_scalar_mul(Matrix *out, nn_double scalar);
+void mat_add(Matrix *out, const Matrix *a, const Matrix *b);
+void mat_sub(Matrix *out, const Matrix *a, const Matrix *b);
+void mat_mul(Matrix *out, const Matrix *a, const Matrix *b);
+void mat_hadamard(Matrix *out, const Matrix *a, const Matrix *b);
+void mat_trans(Matrix *out, const Matrix *a);
+void mat_scalar_mul(Matrix *out, const Matrix *a, nn_double scalar);
+void mat_copy(Matrix *out, const Matrix *a);
+void mat_apply(Matrix *out, const Matrix *a, apply_function f);
