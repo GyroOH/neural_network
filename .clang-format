@@ -1,1 +1,2 @@
-/home/gyrooh/.config/.dotfiles/clang-format/.clang-format
+BasedOnStyle: LLVM
+IndentWidth: 4
