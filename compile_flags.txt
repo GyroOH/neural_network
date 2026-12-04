@@ -2,4 +2,3 @@
 -std=c17
 -Wall
 -Wextra
--lm
