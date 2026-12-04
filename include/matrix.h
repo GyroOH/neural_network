@@ -12,7 +12,7 @@ typedef struct {
 } Matrix;
 
 Matrix *mat_create(size_t rows, size_t columns); // DONE
-void mat_load_data(Matrix *matrix, const nn_double *data, size_t data_size);
+void mat_load_data(Matrix *matrix, const nn_double *data, size_t data_length);
 void mat_free(Matrix *matrix);                  // DONE
 void mat_fill(Matrix *matrix, nn_double value); // DONE
 void mat_fill_random(Matrix *matrix, nn_double lower_limit,
